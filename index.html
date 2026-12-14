@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIFEVERSE - Your Virtual Life</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">lifeverse<span>.</span></div>
+    <div class="top-actions">
+      <button onclick="showPage('messages')">✉️</button>
+      <button onclick="showPage('notifications')">🔔</button>
+      <div class="avatar" id="headerAvatar">Y</div>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="profile-mini">
+        <div class="avatar big" id="sideAvatar">Y</div>
+        <h3 id="sideName">Your Character</h3>
+        <p id="sideHandle">@youraccount</p>
+      </div>
+
+      <nav>
+        <button class="nav-item active" onclick="showPage('feed',this)">🏠 Feed</button>
+        <button class="nav-item" onclick="showPage('explore',this)">🔎 Explore</button>
+        <button class="nav-item" onclick="showPage('messages',this)">💬 Messages</button>
+        <button class="nav-item" onclick="showPage('notifications',this)">🔔 Notifications</button>
+        <button class="nav-item" onclick="showPage('profile',this)">👤 My Profile</button>
+        <button class="nav-item" onclick="showPage('life',this)">💰 My Life</button>
+        <button class="nav-item" onclick="showPage('business',this)">🏢 Businesses</button>
+        <button class="nav-item" onclick="showPage('underworld',this)">🌑 Underworld</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p>YOUR VIRTUAL WORLD</p>
+        <small>Life is what you make it.</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <section id="feed" class="page active">
+        <div class="page-heading">
+          <div>
+            <h1>News Feed</h1>
+            <p>See what's happening in your world.</p>
+          </div>
+          <span class="live">● SIMULATED WORLD</span>
+        </div>
+
+        <div class="stories">
+          <div class="story" onclick="createStory()">＋<small>Your Story</small></div>
+          <div class="story">🌸<small>Sophia</small></div>
+          <div class="story">😎<small>Daniel</small></div>
+          <div class="story">💗<small>Mia</small></div>
+          <div class="story">🕶️<small>Alex</small></div>
+          <div class="story">🧢<small>Jake</small></div>
+        </div>
+
+        <div class="card composer">
+          <div class="avatar">Y</div>
+          <textarea id="postInput" placeholder="What's on your mind?"></textarea>
+          <div class="composer-bottom">
+            <span>📷 Photo &nbsp; 😊 Feeling</span>
+            <button class="primary" onclick="createPost()">Publish Post</button>
+          </div>
+        </div>
+
+        <div class="feed-filters">
+          <button class="filter active" onclick="setFeedFilter('all',this)">For You</button>
+          <button class="filter" onclick="setFeedFilter('following',this)">Following</button>
+        </div>
+
+        <div id="posts"></div>
+      </section>
+
+      <section id="explore" class="page">
+        <h1>Explore</h1>
+        <p>Discover people and trending conversations.</p>
+        <div class="card">
+          <h3>🔥 Trending Topics</h3>
+          <div class="trend">#NewBeginnings <span>1.2K posts</span></div>
+          <div class="trend">#RelationshipGoals <span>982 posts</span></div>
+          <div class="trend">#BusinessLife <span>763 posts</span></div>
+          <div class="trend">#LuxuryLifestyle <span>542 posts</span></div>
+        </div>
+        <h2>People you may know</h2>
+        <div id="peopleList"></div>
+      </section>
+
+      <section id="messages" class="page">
+        <h1>Messages</h1>
+        <div class="card chat-layout">
+          <div class="chat-list" id="chatList"></div>
+          <div class="chat-window">
+            <div id="chatTitle">Choose a conversation</div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input">
+              <input id="messageInput" placeholder="Write a message..."
+                onkeydown="if(event.key==='Enter')sendMessage()">
+              <button class="primary" onclick="sendMessage()">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="notifications" class="page">
+        <h1>Notifications</h1>
+        <div id="notificationList"></div>
+      </section>
+
+      <section id="profile" class="page">
+        <div class="card profile-card">
+          <div class="avatar huge" id="profileAvatar">Y</div>
+          <h1 id="profileName">Your Character</h1>
+          <p id="profileBio">Just living my life. ✨</p>
+          <div class="stats">
+            <div><strong id="postCount">0</strong><small>Posts</small></div>
+            <div><strong id="followerCount">12</strong><small>Followers</small></div>
+            <div><strong id="followingCount">24</strong><small>Following</small></div>
+          </div>
+          <button class="primary" onclick="editProfile()">Edit Profile</button>
+        </div>
+        <div id="profilePosts"></div>
+      </section>
+
+      <section id="life" class="page">
+        <h1>My Life</h1>
+        <p>Manage your personal life and finances.</p>
+        <div class="stat-grid">
+          <div class="card"><small>Wallet</small><h2 id="wallet">₱25,000</h2></div>
+          <div class="card"><small>Occupation</small><h2 id="occupation">Unemployed</h2></div>
+          <div class="card"><small>Reputation</small><h2 id="reputation">Neutral</h2></div>
+          <div class="card"><small>Net Worth</small><h2 id="networth">₱25,000</h2></div>
+        </div>
+        <div class="card">
+          <h2>💼 Career</h2>
+          <p id="jobDescription">You haven't started your career.</p>
+          <button class="primary" onclick="getJob()">Apply for a job</button>
+          <button class="secondary" onclick="collectSalary()">Collect Salary</button>
+        </div>
+        <div class="card">
+          <h2>🏠 Properties</h2>
+          <p id="propertyList">You don't own any properties yet.</p>
+          <button class="primary" onclick="buyProperty()">Buy Apartment - ₱100,000</button>
+        </div>
+        <div class="card">
+          <h2>🚗 Vehicles</h2>
+          <p id="vehicleList">No vehicles owned.</p>
+          <button class="primary" onclick="buyCar()">Buy Car - ₱250,000</button>
+        </div>
+      </section>
+
+      <section id="business" class="page">
+        <h1>Business Empire</h1>
+        <p>Build your own legitimate businesses.</p>
+        <div class="card">
+          <h2>🏢 Your Companies</h2>
+          <div id="businessList">No businesses yet.</div>
+          <button class="primary" onclick="startBusiness()">Open Online Store - ₱10,000</button>
+        </div>
+      </section>
+
+      <section id="underworld" class="page">
+        <div class="page-heading">
+          <div>
+            <h1>🌑 Underworld HQ</h1>
+            <p>Your fictional underground organization.</p>
+          </div>
+          <span class="heat">POLICE HEAT: <b id="heat">0%</b></span>
+        </div>
+
+        <div class="stat-grid">
+          <div class="card"><small>Organization</small><h2 id="crimeRank">Independent</h2></div>
+          <div class="card"><small>Underground Funds</small><h2 id="crimeMoney">₱0</h2></div>
+          <div class="card"><small>Influence</small><h2 id="influence">0 XP</h2></div>
+          <div class="card"><small>Members</small><h2 id="members">0</h2></div>
+        </div>
+
+        <div class="card">
+          <h2>📈 Criminal Career</h2>
+          <div class="progress"><div id="crimeProgress"></div></div>
+          <p id="crimeProgressText">0 / 100 influence</p>
+          <div id="crimeCareer">You have not entered the underworld.</div>
+        </div>
+
+        <div class="card">
+          <h2>📦 Fictional Contraband Market</h2>
+          <p>Trade fictional black-market goods using abstract game mechanics.</p>
+          <div id="marketList"></div>
+        </div>
+
+        <div class="card">
+          <h2>🤝 Underground Contacts</h2>
+          <div id="supplierList"></div>
+        </div>
+
+        <div class="card">
+          <h2>👥 Organization</h2>
+          <div id="organizationInfo"></div>
+          <button class="primary" onclick="recruitMember()">Recruit Associate - ₱5,000</button>
+          <button class="secondary" onclick="expandOrganization()">Expand Organization</button>
+        </div>
+
+        <div class="card">
+          <h2>⚖️ Legal Consequences</h2>
+          <p>Police attention increases as your fictional criminal influence grows.</p>
+          <button class="secondary" onclick="reduceHeat()">Serve Time / Reduce Heat</button>
+        </div>
+      </section>
+
+    </main>
+
+    <aside class="rightbar">
+      <div class="card">
+        <h3>💰 Your Finances</h3>
+        <h2 id="sideWallet">₱25,000</h2>
+        <small>Available balance</small>
+      </div>
+      <div class="card">
+        <h3>🔥 Trending</h3>
+        <p>#NewBeginnings</p>
+        <p>#RelationshipGoals</p>
+        <p>#BusinessLife</p>
+      </div>
+      <div class="card">
+        <h3>👥 Online Now</h3>
+        <p>🟢 Sophia Martinez</p>
+        <p>🟢 Daniel Reyes</p>
+        <p>🟢 Mia Santos</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
